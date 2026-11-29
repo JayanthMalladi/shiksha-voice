@@ -1,0 +1,15 @@
+{
+  "name": "shiksha-voice",
+  "version": "1.0.0",
+  "description": "Spoken doubt solver for Hindi-medium students — Scaler x Wispr Flow hackathon",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/",
+    "e2e": "npx playwright test",
+    "serve": "npx serve . -l 8080",
+    "validate-topics": "node scripts/validate-topics.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}
