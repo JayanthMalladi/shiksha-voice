@@ -64,7 +64,7 @@ check(topics.length >= 20, `Need ≥ 20 topics, got ${topics.length}`);
 check(topics.length <= 20, `Should be exactly 20 topics, got ${topics.length} (extra may be allowed)`);
 
 const seenIds = new Set();
-const requiredFields = ['id','subject','class','title_hi','title_en','keywords','explain','simpler','example','quiz','ncert_ref','diksha_url'];
+const requiredFields = ['id','subject','class','title_hi','title_en','keywords','explain','simpler','example','quiz','ncert_ref'];
 const validSubjects = new Set(['science','maths']);
 
 for (const t of topics) {
@@ -133,6 +133,7 @@ for (const t of topics) {
   check(t.ncert_ref && t.ncert_ref.length > 0, `Topic "${id}" ncert_ref empty`);
 
   // diksha_url can be null
+  // diksha_url can be null (P2, filled at build time)
   check(t.diksha_url === null || typeof t.diksha_url === 'string', `Topic "${id}" diksha_url must be string or null`);
 }
 
