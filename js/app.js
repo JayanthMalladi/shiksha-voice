@@ -12,6 +12,7 @@ let activeTopic = null;
 let speech = null;
 let topics = [];
 let teacherLog = [];
+let initDone = null;
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
@@ -28,6 +29,8 @@ function initDOM() {
 }
 
 async function init() {
+  let pendingResolve;
+  initDone = new Promise((res) => { pendingResolve = res; });
   speech = createSpeechEngine();
   topics = await loadTopics();
   teacherLog = loadTeacherLog();
@@ -41,6 +44,7 @@ async function init() {
   }
   if (location.search.includes('demo=1')) { if (demoBtn) demoBtn.classList.remove('hidden'); }
   if (location.search.includes('teacher')) showTeacherView();
+  pendingResolve();
 }
 
 function bindEvents() {
@@ -67,12 +71,12 @@ function bindEvents() {
 
   speech.on('end', () => { if (state === State.LISTENING) setState(State.IDLE); });
 
-  $('#settings-open').addEventListener('click', openSettings);
-  $('#settings-close').addEventListener('click', closeSettings);
-  $('#teacher-link').addEventListener('click', (e) => { e.preventDefault(); location.search = '?teacher'; });
-  $('#back-link').addEventListener('click', (e) => { e.preventDefault(); history.back(); });
-  demoBtn.addEventListener('click', runDemo);
-  $('#teacher-clear').addEventListener('click', clearTeacherLog);
+  $('#settings-open')?.addEventListener('click', openSettings);
+  $('#settings-close')?.addEventListener('click', closeSettings);
+  $('#teacher-link')?.addEventListener('click', (e) => { e.preventDefault(); location.search = '?teacher'; });
+  $('#back-link')?.addEventListener('click', (e) => { e.preventDefault(); history.back(); });
+  demoBtn?.addEventListener('click', runDemo);
+  $('#teacher-clear')?.addEventListener('click', clearTeacherLog);
 }
 
 function toggleMic() {
@@ -224,9 +228,12 @@ function handleTextInput() {
 if (typeof window !== 'undefined') {
   window.__sv = window.__sv || {};
   window.__sv.inject = function (text) {
-    transcriptEl.innerHTML = '<span class="final">' + esc(text) + '</span>';
-    setState(State.THINKING);
-    processInput(text);
+    const run = () => {
+      transcriptEl.innerHTML = '<span class="final">' + esc(text) + '</span>';
+      setState(State.THINKING);
+      processInput(text);
+    };
+    if (initDone) initDone.then(run); else run();
   };
 }
 
