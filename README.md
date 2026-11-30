@@ -4,19 +4,20 @@
 
 Tap one big saffron mic, say your doubt the way you'd ask a friend (*"bhaiya photosynthesis samajh nahi aaya"*), and hear a short Hindi explanation with a desi analogy. Then say *"example do"*, *"phir se bolo"*, *"aur aasaan karo"*, *"धीरे बोलो"*, or *"sawal puchho"* to get an example, a repeat, a simpler version, slower speech, or a spoken quiz question you answer by voice.
 
-**Live:** https://jayanthmalladi.github.io/shiksha-voice/
+**Live:** https://shiksha-voice.vercel.app  ·  **Backup (GitHub Pages):** https://jayanthmalladi.github.io/shiksha-voice/
 **Built for:** Scaler × Wispr Flow "India Runs on Voice" hackathon — Education track.
 
 ---
 
 ## Try it in 20 seconds
 
-1. Open the live link **on Chrome** (Android works best).
-2. Tap the mic 🎤 and say: **"photosynthesis samajh nahi aaya"**.
-3. Shiksha Voice speaks the explanation, sentence-by-sentence with a highlight.
-4. Say **"example do"** → a real-life example. Say **"sawal puchho"** → a quiz; answer *"oxygen"* and it says **"शाबाश!"**
+1. Open the live link **on Chrome** (Android works best): https://shiksha-voice.vercel.app
+2. Tap the big saffron mic and say: **"photosynthesis samajh nahi aaya"** — or just tap one of the three example doubts on the home screen.
+3. Shiksha Voice speaks the explanation, one big sentence at a time, synced and highlighted; use the controls (prev / pause–play / "पूरा पढ़ो") or say the follow-ups.
+4. Say **"example do"** → a real-life example. Say **"sawal puchho"** → a spoken quiz; answer **"oxygen"** and it says **"शाबाश!"** and awards a star.
+5. Say "हाँ / समझ गया" after an explanation to jump straight into the quiz, or "नहीं / फिर से" for a simpler version.
 
-> **No keys, no sign-in, no backend.** Everything runs in the browser. Optional LLM upgrade (if you add your own key in ⚙️) is off by default and never required.
+> **No keys, no sign-in, no backend.** Everything runs in the browser. An optional LLM upgrade (if you add your own key in Settings) is off by default and never required.
 
 ## Why voice?
 
@@ -27,19 +28,19 @@ Tap one big saffron mic, say your doubt the way you'd ask a friend (*"bhaiya pho
 ## How it works
 
 ```
-Mic 🎤 ──> Web Speech API (hi-IN recognition)
-              │  returns mostly Devanagari, English terms transliterated
-              ▼
-        js/matcher.js   (pure, unit-tested)
-              • normalise (Devanagari + romanised-Hinglish phonetic keys)
-              • keyword / phrase / fuzzy scoring across both scripts
-              • intent detection (example / repeat / simpler / slow / quiz / new)
-              • quiz-answer checking
-              ▼
-        data/topics.json  (20 hand-written, NCERT-aligned topics)
-              ▼
-        js/speech.js   ──> speechSynthesis (hi-IN), spoken in short chunks,
-                           current sentence highlighted (karaoke style)
+Mic (SVG) ──> Web Speech API (hi-IN recognition)
+                 │  returns mostly Devanagari, English terms transliterated
+                 ▼
+             js/matcher.js   (pure, unit-tested)
+                 • normalise (Devanagari + romanised-Hinglish phonetic keys)
+                 • keyword / phrase / fuzzy scoring across both scripts
+                 • intent detection (example / repeat / simpler / slow / quiz / new)
+                 • quiz-answer checking
+                 ▼
+             data/topics.json  (20 hand-written, NCERT-aligned topics)
+                 ▼
+             js/speech.js   ──> speechSynthesis (hi-IN), one sentence at a time,
+                                current line highlighted + progress dots (karaoke style)
 ```
 
 **No secrets needed.** The whole app works with zero API keys. Recognition uses the browser's built-in Web Speech API; output uses the built-in `speechSynthesis`. Text box + a 20-tile topic grid are always available as fallbacks when the mic isn't.
@@ -48,15 +49,24 @@ Mic 🎤 ──> Web Speech API (hi-IN recognition)
 
 ```bash
 npm install
-npx serve . -l 8080      # or: python -m http.server 8000
+npx serve . -l 8099       # or: python -m http.server 8000
 ```
 
-> The mic needs **HTTPS or localhost** (browser requirement). For a real phone, use the live GitHub Pages URL.
+> The mic needs **HTTPS or localhost** (browser requirement). For a real phone, use the live Vercel URL. `?mute=1` skips audio and `?demo=1` plays a scripted take.
+
+## Deploy
+
+Static site — no framework, no build step.
+
+- **Vercel (primary):** every push to `main` redeploys. `vercel.json` sets `cleanUrls`, `Cache-Control: no-cache` on `sw.js`, and `Permissions-Policy: microphone=(self)`. First time: `npx vercel link` then `npx vercel --prod --yes` → **https://shiksha-voice.vercel.app**.
+- **GitHub Pages (backup):** deploy the repo root to Pages → **https://jayanthmalladi.github.io/shiksha-voice/**. Paths are relative, so it works at a subpath too.
 
 ## Tests
 
-- **Unit** (`node --test`): `tests/matcher.test.mjs` — matcher accuracy on `tests/utterances.json` (Devanagari, romanised Hinglish, follow-ups, off-topic). Target **≥ 90%** top-1, **0 off-topic false matches**.
-- **E2E** (`npx playwright test`): `tests/e2e.spec.mjs` — drives the full flow via the `?mute=1` test hooks (`window.__sv.inject` / `window.__sv.simulateTranscript`), plus ambiguous/none/text-box paths and mobile/desktop layout checks.
+- **Unit** (`npm test`): `tests/matcher.test.mjs` — matcher accuracy on `tests/utterances.json` (Devanagari, romanised Hinglish, follow-ups, off-topic). Target **≥ 90%** top-1, **0 off-topic false matches** (currently **92%**).
+- **E2E** (`npm run e2e`): `tests/e2e.spec.mjs` — drives the full v2 flow via the `?mute=1` test hooks (`window.__sv.inject` / `window.__sv.simulateTranscript`): answer card, did-you-mean, not-found → teacher log, text-box, teacher page, no-console-errors, no-horizontal-scroll at 360×740 & 1280×800, and a zero-emoji check. **9/9 pass.**
+- **Screenshots + quality sweep** (`node scripts/shots.mjs`, `node scripts/check-quality.mjs`): capture landing / answer / quiz-correct / did-you-mean / not-found / teacher at 360×740, 412×915 and 1280×800; verify no horizontal scroll, no console errors, and 0 emoji (via `/\p{Extended_Pictographic}/u`) in every state.
+- **Content** (`npm run validate-topics`): structural + NCERT-alignment checks on `data/topics.json`.
 
 ## Content & accuracy
 

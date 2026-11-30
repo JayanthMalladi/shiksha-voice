@@ -3,7 +3,7 @@ test-results/
 playwright-report/
 .vercel/
 eval-shots/
-.env
+.env*
 *.log
 .DS_Store
 Thumbs.db
