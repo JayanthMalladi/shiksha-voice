@@ -1,33 +1,33 @@
 /**
- * js/content.js — loads and manages topic data
+ * js/content.js - loads and manages topic data
+ *
+ * Browser: fetches data/topics.json (relative path, works on GH Pages).
+ * Node: reads from disk (for tests/tooling).
  */
-
-import { readFileSync } from 'fs';
-
-const TOPICS_PATH = typeof process !== 'undefined' && process.cwd
-  ? require('path').join(process.cwd(), 'data', 'topics.json')
-  : './data/topics.json';
 
 let _topics = null;
 
-export function loadTopics() {
+export async function loadTopics() {
   if (_topics) return _topics;
-  try {
-    const raw = readFileSync(TOPICS_PATH, 'utf-8');
-    _topics = JSON.parse(raw);
-  } catch (e) {
-    // Browser fallback - topics loaded via data attribute or inline
-    _topics = window.__topics || [];
+  if (typeof window !== 'undefined' && typeof fetch === 'function') {
+    const res = await fetch('data/topics.json');
+    _topics = await res.json();
+  } else {
+    const { readFileSync } = await import('node:fs');
+    const { fileURLToPath } = await import('node:url');
+    const { dirname, join } = await import('node:path');
+    const dir = dirname(fileURLToPath(import.meta.url));
+    _topics = JSON.parse(readFileSync(join(dir, '..', 'data', 'topics.json'), 'utf-8'));
   }
   return _topics;
 }
 
 export function getTopic(id) {
-  return (loadTopics()).find(t => t.id === id) || null;
+  return (_topics || []).find((t) => t.id === id) || null;
 }
 
 export function getAllTopics() {
-  return loadTopics();
+  return _topics || [];
 }
 
 export default { loadTopics, getTopic, getAllTopics };

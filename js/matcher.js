@@ -124,7 +124,7 @@ const INTENTS = [
   { id: 'repeat',  w: 4, pats: ['फिर से बोलो','dobara bolo','repeat','फिर से बोल','दोबारा'] },
   { id: 'simpler', w: 4, pats: ['और आसान करो','aur aasaan karo','aasaan karo','सरल करो'] },
   { id: 'new',     w: 5, pats: ['दूसरा सवाल','नया सवाल','नया प्रश्न','दूसरा'] },
-  { id: 'quiz',    w: 3, pats: ['सवाल पूछो','quiz','टेस्ट','पूछो'] },
+  { id: 'quiz',    w: 3, pats: ['सवाल पूछो','quiz','टेस्ट','test','पूछो','sawal puchho','sawal pucho','sawal do','टेस्ट करो'] },
   { id: 'slow',    w: 3, pats: ['धीरे बोलो','धीरे धीरे','slow','dhire'] },
   { id: 'stop',    w: 3, pats: ['रुको','बंद','stop'] },
 ];

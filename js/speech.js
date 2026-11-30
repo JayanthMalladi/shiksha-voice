@@ -12,9 +12,10 @@ const MUTE = typeof location !== 'undefined' && location.search.includes('mute=1
 
 export function createSpeechEngine() {
   let recognition = null;
-  let synth = window.speechSynthesis;
+  let synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
   let currentUtterance = null;
   let speaking = false;
+  let muteInterval = null;
   const listeners = {};
   const ttsLog = [];
 
@@ -139,15 +140,17 @@ export function createSpeechEngine() {
     }
 
     // Cancel any ongoing speech
-    synth.cancel();
+    if (muteInterval) { clearInterval(muteInterval); muteInterval = null; }
+    if (synth && !MUTE) synth.cancel();
     ttsLog.length = 0;
 
     if (MUTE) {
       // Simulate speaking with timed chunks
       let i = 0;
-      const interval = setInterval(() => {
+      muteInterval = setInterval(() => {
         if (i >= chunks.length) {
-          clearInterval(interval);
+          clearInterval(muteInterval);
+          muteInterval = null;
           speaking = false;
           if (onDone) onDone();
           return;
@@ -157,7 +160,7 @@ export function createSpeechEngine() {
         i++;
       }, 600);
       speaking = true;
-      return { cancel: () => { clearInterval(interval); speaking = false; } };
+      return { cancel: () => { if (muteInterval) clearInterval(muteInterval); muteInterval = null; speaking = false; } };
     }
 
     let idx = 0;

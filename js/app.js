@@ -27,9 +27,9 @@ function initDOM() {
   settingsDrawer = $('#settings-drawer'); demoBtn = $('#demo-btn');
 }
 
-function init() {
+async function init() {
   speech = createSpeechEngine();
-  topics = loadTopics();
+  topics = await loadTopics();
   teacherLog = loadTeacherLog();
   initDOM();
   renderTopicGrid();
@@ -191,16 +191,16 @@ function runQuiz() {
   speakChunks([quiz.q], { onDone: () => {
     setState(State.FOLLOWUP);
     showFeedback('jawab bolo...', '');
-    const handler = (evt) => {
-      if (evt.type === 'final') {
-        speech.off('final', handler);
-        if (checkAnswer(evt.detail.text, quiz)) {
-          showFeedback('shaabash!', 'correct');
-          speakChunks(['shaabash! sahi jawab hai: ' + quiz.answer], () => setState(State.FOLLOWUP));
-        } else {
-          showFeedback('galat - ' + quiz.answer, 'wrong');
-          speakChunks(['sahi uttar: ' + quiz.answer + '. hint: ' + quiz.hint], () => setState(State.FOLLOWUP));
-        }
+    const handler = (data) => {
+      // event bus passes { text, confidence, alternatives } directly
+      const answer = data.text;
+      speech.off('final', handler);
+      if (checkAnswer(answer, quiz)) {
+        showFeedback('शाबाश!', 'correct');
+        speakChunks(['शाबाश! सही जवाब है: ' + quiz.answer], () => setState(State.FOLLOWUP));
+      } else {
+        showFeedback('गलत — ' + quiz.answer, 'wrong');
+        speakChunks(['सही उत्तर: ' + quiz.answer + '। हिंट: ' + quiz.hint], () => setState(State.FOLLOWUP));
       }
     };
     speech.on('final', handler);
@@ -217,15 +217,29 @@ function handleTextInput() {
   processInput(text);
 }
 
+// ── Test hook: state-independent transcript injection ──
+// Drives the full flow without a mic (headless E2E). Behaves like a final
+// recognition result regardless of current state. simulateTranscript in
+// speech.js is the raw equivalent; this one is what tests use to advance.
+if (typeof window !== 'undefined') {
+  window.__sv = window.__sv || {};
+  window.__sv.inject = function (text) {
+    transcriptEl.innerHTML = '<span class="final">' + esc(text) + '</span>';
+    setState(State.THINKING);
+    processInput(text);
+  };
+}
+
 function speakChunks(chunks, opts, onDone) {
-  if (!chunks || !chunks.length) { if (onDone) onDone(); return; }
   if (typeof opts === 'function') { onDone = opts; opts = {}; }
+  if (!chunks || !chunks.length) { if (onDone) onDone(); if (opts && opts.onDone) opts.onDone(); return; }
   setState(State.SPEAKING);
+  const finish = () => { setState(State.FOLLOWUP); if (opts && opts.onDone) opts.onDone(); if (onDone) onDone(); };
   speech.speak(chunks, {
-    rate: opts.rate || 0.95,
-    onChunkStart: opts.onChunkStart,
-    onDone: () => { setState(State.FOLLOWUP); if (onDone) onDone(); },
-    onError: () => { setState(State.FOLLOWUP); if (onDone) onDone(); }
+    rate: (opts && opts.rate) || 0.95,
+    onChunkStart: opts && opts.onChunkStart,
+    onDone: finish,
+    onError: finish
   });
 }
 
@@ -331,7 +345,7 @@ async function runDemo() {
   }
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());
 else init();
 
 export { init, State };

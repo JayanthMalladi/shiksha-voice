@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shiksha Voice — Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#1F3B2D; --cream:#FFF8EC; --saffron:#F28C28; --ink:#1B1B1B; --brown:#6B3A2A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; font-family: 'Inter','Noto Sans Devanagari',system-ui,sans-serif; color: var(--ink); }
+  .slide {
+    width: 1280px; height: 720px; position: relative; overflow: hidden;
+    padding: 64px 80px; page-break-after: always;
+    background: var(--cream);
+    display: flex; flex-direction: column;
+  }
+  .slide.dark { background: var(--green); color: var(--cream); }
+  .kicker { font-size: 18px; letter-spacing: 2px; text-transform: uppercase; color: var(--saffron); font-weight: 800; margin-bottom: 12px; }
+  h1 { font-size: 64px; font-weight: 800; line-height: 1.05; }
+  h2 { font-size: 40px; font-weight: 800; margin-bottom: 20px; line-height: 1.1; }
+  .sub { font-size: 24px; opacity: 0.85; margin-top: 14px; }
+  .tag { position: absolute; top: 40px; right: 80px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; }
+  ul { font-size: 22px; line-height: 1.7; padding-left: 8px; list-style: none; }
+  li { margin-bottom: 14px; position: relative; padding-left: 28px; }
+  li::before { content: '•'; color: var(--saffron); font-weight: 800; position: absolute; left: 0; }
+  .num { font-size: 76px; font-weight: 800; color: var(--saffron); }
+  .numlabel { font-size: 20px; opacity: 0.8; margin-top: 6px; }
+  .row { display: flex; gap: 48px; margin-top: 24px; }
+  .col { flex: 1; }
+  .card { background: #fff; border: 1px solid #E7D9BD; border-radius: 12px; padding: 20px; }
+  .flow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 18px; margin-top: 20px; }
+  .box { border: 2px solid var(--green); border-radius: 10px; padding: 14px 18px; min-width: 150px; text-align: center; font-weight: 600; background: #fff; }
+  .arrow { font-size: 28px; color: var(--saffron); font-weight: 800; }
+  .shots { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 20px; }
+  .shot { border-radius: 10px; overflow: hidden; border: 1px solid #E7D9BD; }
+  .shot img { width: 100%; display: block; }
+  .shot .cap { padding: 8px 10px; font-size: 14px; background: #fff; }
+  .foot { position: absolute; bottom: 28px; left: 80px; right: 80px; font-size: 13px; opacity: 0.6; }
+  @media print { .slide { page-break-after: always; } }
+</style>
+</head>
+<body>
+  <!-- 1 Title -->
+  <div class="slide dark">
+    <div class="tag">Education Track</div>
+    <div class="kicker">Scaler × Wispr Flow · India Runs on Voice</div>
+    <h1>शिक्षा वॉइस<br><span style="font-size:44px;font-weight:600">"बोलो, समझो"</span></h1>
+    <div class="sub">A spoken doubt solver for Hindi-medium government-school students (Class 6–10, science &amp; maths).</div>
+    <div class="foot">Built by Jayanth (solo) · public GitHub · no API keys needed</div>
+  </div>
+
+  <!-- 2 Problem -->
+  <div class="slide">
+    <div class="kicker">The Problem</div>
+    <h2>Riya, 14, Class 9</h2>
+    <p style="font-size:22px;line-height:1.7;max-width:1050px">Hindi-medium government school in a UP district. Textbook doesn't make sense. A shared Android phone, patchy 4G. <b>English keyboard is a wall. Nobody at home can explain science.</b></p>
+    <div class="row">
+      <div class="col card">
+        <div class="num">44.8%</div>
+        <div class="numlabel">of rural govt-school Class 5 children can read a Class 2-level text (ASER 2024). Fewer than half.</div>
+      </div>
+      <div class="col card">
+        <div class="num">~12 cr</div>
+        <div class="numlabel">children study in government schools (UDISE+ 2024-25).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 Why voice -->
+  <div class="slide">
+    <div class="kicker">Why Voice</div>
+    <h2>Typing is a wall. Speaking takes 5 seconds.</h2>
+    <ul>
+      <li>Students ask doubts <b>the way they ask a friend</b> — not by typing textbook terms.</li>
+      <li>Hinglish on an English keyboard is slow, error-prone, and confusing.</li>
+      <li><b>Spe</b>aking in Hindi/Hinglish needs no typing skill and works on a cheap phone.</li>
+      <li>Recognition returns mostly Devanagari; we handle both scripts automatically.</li>
+    </ul>
+  </div>
+
+  <!-- 4 Demo flow (4 screenshots) -->
+  <div class="slide">
+    <div class="kicker">Demo Flow</div>
+    <h2>Ask → Explain → Example → Quiz</h2>
+    <div class="shots">
+      <div class="shot"><img src="shots/1-ask.png" alt="ask"><div class="cap">1 · Ask</div></div>
+      <div class="shot"><img src="shots/2-explain.png" alt="explain"><div class="cap">2 · Explain</div></div>
+      <div class="shot"><img src="shots/3-example.png" alt="example"><div class="cap">3 · Example</div></div>
+      <div class="shot"><img src="shots/4-quiz.png" alt="quiz"><div class="cap">4 · Quiz → शाबाश</div></div>
+    </div>
+    <p style="font-size:18px;margin-top:20px;opacity:0.8">Recorded at 360×740. In the live demo, the student answers the quiz by voice and hears "शाबाश!"</p>
+  </div>
+
+  <!-- 5 How it works -->
+  <div class="slide">
+    <div class="kicker">How it Works</div>
+    <h2>Architecture — no keys, offline shell, teacher list</h2>
+    <div class="flow">
+      <div class="box">Mic 🎤</div><div class="arrow">→</div>
+      <div class="box">Web Speech<br>hi-IN</div><div class="arrow">→</div>
+      <div class="box">matcher<br>keywords · fuzzy<br>both scripts</div><div class="arrow">→</div>
+      <div class="box">topic JSON</div><div class="arrow">→</div>
+      <div class="box">speechSynthesis<br>hi-IN</div>
+    </div>
+    <ul style="margin-top:24px">
+      <li><b>Works with zero API keys</b> — recognition &amp; TTS are built into the browser.</li>
+      <li><b>Offline shell</b> after first load (service worker + manifest).</li>
+      <li><b>Teacher view</b> (#teacher): every unmatched doubt is logged locally with a timestamp.</li>
+    </ul>
+  </div>
+
+  <!-- 6 Impact & roadmap -->
+  <div class="slide">
+    <div class="kicker">Impact &amp; Roadmap</div>
+    <h2>From 20 topics to every classroom</h2>
+    <div class="col" style="flex:1.3">
+      <ul>
+        <li><b>Per-school deployment</b> — a teacher shares one link via WhatsApp; no installs.</li>
+        <li>More subjects &amp; classes; more Indian languages.</li>
+        <li><b>On-device / offline ASR</b> so recognition doesn't need the internet.</li>
+        <li>Optional LLM answers (student's own key, opt-in, off by default).</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="card" style="margin-top:8px">
+        <div class="num">~12 cr</div>
+        <div class="numlabel">children in govt schools (UDISE+ 2024-25)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 Ask / thanks -->
+  <div class="slide dark">
+    <div class="kicker">Live · Open Source · No Keys</div>
+    <h1 style="font-size:52px">Shiksha Voice</h1>
+    <ul style="margin-top:22px">
+      <li style="color:var(--cream)"><b>Live:</b> jayanthmalladi.github.io/shiksha-voice</li>
+      <li style="color:var(--cream)"><b>Repo:</b> github.com/JayanthMalladi/shiksha-voice</li>
+      <li style="color:var(--cream)"><b>By:</b> Jayanth (solo) — Scaler × Wispr Flow, Education track</li>
+    </ul>
+    <div class="foot">Sources: ASER 2024 · UDISE+ 2024-25 · NCERT Class 6–10. Data only as cited — no invented numbers.</div>
+  </div>
+</body>
+</html>
