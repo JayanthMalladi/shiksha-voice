@@ -20,7 +20,17 @@
         "prakash sanshleshan",
         "chlorophyll",
         "podhe khana",
-        "patti khana"
+        "patti khana",
+        "prakash",
+        "sanshleshan",
+        "fotosinthesis",
+        "pauha",
+        "patti",
+        "hara",
+        "roshni",
+        "klorofil",
+        "podha",
+        "tanak"
       ],
       "phrases": [
         "पौधे खाना कैसे बनाते",
@@ -82,7 +92,14 @@
         "जठरांतर",
         "अग्न्याशय",
         "मल",
-        "कब्ज"
+        "कब्ज",
+        "पेट",
+        "पचता",
+        "पचन",
+        "मुँह",
+        "मुंह",
+        "अंतर",
+        "शरीर"
       ],
       "latin": [
         "digestion",
@@ -90,8 +107,14 @@
         "pet",
         "stomach",
         "intestine",
-        "aahaar nalika",
-        "enzyme"
+        "aahaar",
+        "aml",
+        "enzyme",
+        "mala",
+        "kabj",
+        "jatharantar",
+        "mumbh",
+        "chabana"
       ],
       "phrases": [
         "खाना पचता कैसे है",
@@ -153,7 +176,9 @@
         "ग्लूकोज",
         "कोशिकाएं",
         "हवा",
-        "श्वसन तंत्र"
+        "श्वसन तंत्र",
+        "शरीर",
+        "सांस लेने"
       ],
       "latin": [
         "respiration",
@@ -162,7 +187,15 @@
         "breathing",
         "cells",
         "glucose",
-        "oxygen"
+        "oxygen",
+        "pran",
+        "havai",
+        "sharir",
+        "shwasan tantra",
+        "andarah",
+        "bahar",
+        "daura",
+        "hansna"
       ],
       "phrases": [
         "श्वसन क्या है",
@@ -232,11 +265,29 @@
         "herbivore",
         "carnivore",
         "producer",
-        "consumer"
+        "consumer",
+        "jangal",
+        "bagh",
+        "hiran",
+        "ghaas",
+        "khadya",
+        "shrinkhala",
+        "jantu",
+        "shakahaari",
+        "mansahaari",
+        "jungle",
+        "food",
+        "explain",
+        "chain",
+        "animal",
+        "deer",
+        "tiger"
       ],
       "phrases": [
         "food chain kaise chalta hai",
-        "shrinkhala meaning"
+        "shrinkhala meaning",
+        "food chain explain",
+        "food chain kya"
       ]
     },
     "explain": [
@@ -302,7 +353,13 @@
         "attraction",
         "north pole",
         "south pole",
-        "magnetism"
+        "magnetism",
+        "dhruv",
+        "uttar",
+        "dakshin",
+        "lohe",
+        "aakarshan",
+        "do"
       ],
       "phrases": [
         "magnet kaise kaam karta hai",
@@ -362,7 +419,11 @@
         "तार",
         "विद्युत",
         "स्विच",
-        "परिपथ टूटना"
+        "परिपथ टूटना",
+        "बुल्ब",
+        "बिजली",
+        "बंद",
+        "टूटना"
       ],
       "latin": [
         "electric circuit",
@@ -372,7 +433,11 @@
         "electricity",
         "current",
         "circuit",
-        "switch"
+        "switch",
+        "bijli",
+        "sirkit",
+        "tara",
+        "vidyut"
       ],
       "phrases": [
         "electric circuit banane kaise",
@@ -443,7 +508,17 @@
         "soap",
         "neutral",
         "red litmus",
-        "blue litmus"
+        "blue litmus",
+        "neembu",
+        "sabun",
+        "paani",
+        "tatstha",
+        "amla",
+        "ksara",
+        "laal",
+        "nila",
+        "red",
+        "blue"
       ],
       "phrases": [
         "acid base test",
@@ -502,7 +577,10 @@
         "समुद्र",
         "बादल",
         "घनत्व",
-        "पानी"
+        "बारिश",
+        "चक्र",
+        "पानी का",
+        "आसमान"
       ],
       "latin": [
         "water cycle",
@@ -511,11 +589,28 @@
         "rain",
         "cloud",
         "ocean",
-        "condensation"
+        "condensation",
+        "baarish",
+        "badal",
+        "samandar",
+        "garmi",
+        "dhup",
+        "vaapur",
+        "bhaap",
+        "varsha",
+        "jal",
+        "varsha",
+        "strot",
+        "chakra",
+        "cycle",
+        "water",
+        "baadal",
+        "sky"
       ],
       "phrases": [
         "water cycle steps",
-        "paani ka chakra"
+        "paani ka chakra",
+        "water cycle kaise"
       ]
     },
     "explain": [
@@ -571,7 +666,11 @@
         "माइंड सैंडल",
         "टायर",
         "लुब्रीकेंट",
-        "बैलेंस"
+        "बैलेंस",
+        "फिसलती",
+        "फिसल",
+        "जमीन",
+        "गर्म"
       ],
       "latin": [
         "friction",
@@ -579,7 +678,14 @@
         "tyre",
         "grip",
         "lubricant",
-        "balancing"
+        "balancing",
+        "rukavat",
+        "mind sandal",
+        "phislana",
+        "teal",
+        "brek",
+        "chalna",
+        "likhna"
       ],
       "phrases": [
         "friction ka use",
@@ -649,11 +755,21 @@
       "latin": [
         "sound",
         "dhwani",
+        "dhvani",
         "vibration",
         "medium",
         "air",
-        "water",
-        "propagation"
+        "propagation",
+        "kanp",
+        "aawaaz",
+        "hawa",
+        "bansuri",
+        "bhan",
+        "chalan",
+        "tarang",
+        "travel",
+        "kart",
+        "aawaz"
       ],
       "phrases": [
         "sound travel karne ka",
@@ -714,7 +830,12 @@
         "पतला",
         "समतल आइन",
         "उत्तल आइन",
-        "पुंज"
+        "पुंज",
+        "छवि",
+        "आईने",
+        "दिखती",
+        "दीया",
+        "आँचल"
       ],
       "latin": [
         "reflection",
@@ -724,7 +845,14 @@
         "convex",
         "concave",
         "focus",
-        "image"
+        "image",
+        "aaina",
+        "roshni",
+        "kiran",
+        "paravartan",
+        "diy",
+        "prakash",
+        "ulta"
       ],
       "phrases": [
         "light reflection mirror",
@@ -786,7 +914,10 @@
         "परिवर्तन",
         "गलना",
         "बूंदें",
-        "भाप"
+        "भाप",
+        "बर्फ",
+        "बदलती",
+        "रूप"
       ],
       "latin": [
         "states of matter",
@@ -794,8 +925,16 @@
         "liquid",
         "gas",
         "melting",
-        "evaporation",
-        "condensation"
+        "thos",
+        "taral",
+        "galna",
+        "barf",
+        "padarth",
+        "avstha",
+        "roop",
+        "teen",
+        "badalna",
+        "sanskriti"
       ],
       "phrases": [
         "matter ke teen roop",
@@ -866,11 +1005,23 @@
         "nucleus",
         "cytoplasm",
         "tissue",
-        "organism"
+        "organism",
+        "koosika",
+        "kendrak",
+        "kloroplast",
+        "golakaay",
+        "jivan",
+        "cellwall",
+        "hisse",
+        "hisar",
+        "body",
+        "parts"
       ],
       "phrases": [
         "cell structure parts",
-        "koosika kya hai"
+        "koosika kya hai",
+        "koosika ke hisse",
+        "cell ke hisse"
       ]
     },
     "explain": [
@@ -924,7 +1075,12 @@
         "आकर्षण",
         "गिरना",
         "सिक्ख",
-        "कसौटी"
+        "कसौटी",
+        "सेब",
+        "गिरता",
+        "गिर",
+        "नीचे",
+        "खींच"
       ],
       "latin": [
         "gravity",
@@ -934,7 +1090,14 @@
         "earth",
         "fall",
         "mass",
-        "weight"
+        "weight",
+        "gurutv",
+        "gurutvakarshan",
+        "prithvi",
+        "seb",
+        "girna",
+        "achchhan",
+        "pull"
       ],
       "phrases": [
         "gravity kaise kaam karta hai",
@@ -995,7 +1158,9 @@
         "परमाणु सिद्धांत",
         "सूक्ष्म द्रव्य",
         "संयोजन",
-        "टोमस"
+        "टोमस",
+        "परमाणुओं",
+        "बना"
       ],
       "latin": [
         "atom",
@@ -1003,11 +1168,21 @@
         "atomic theory",
         "dalton",
         "law of conservation",
-        "mole"
+        "mole",
+        "parmanu",
+        "anu",
+        "sansadhan",
+        "sankalan",
+        "samvedansheel",
+        "H2O",
+        "hydrojen",
+        "oksijan"
       ],
       "phrases": [
         "atom molecule difference",
-        "parmanu kya hai"
+        "parmanu kya hai",
+        "पानी का अणु",
+        "kittne parmanu"
       ]
     },
     "explain": [
@@ -1072,7 +1247,14 @@
         "proper",
         "improper",
         "mixed",
-        "bhinn"
+        "bhinn",
+        "ansh",
+        "har",
+        "saman",
+        "apurna",
+        "sammishr",
+        "kaka",
+        "cake"
       ],
       "phrases": [
         "fraction kaise solve kare",
@@ -1140,10 +1322,16 @@
       "latin": [
         "LCM",
         "HCF",
-        "least common multiple",
-        "highest common factor",
+        "least common",
+        "highest common",
         "factor",
-        "multiple"
+        "multiple",
+        "gunankhand",
+        "sabase chhota",
+        "sabase bada",
+        "lcm hcf",
+        "4 6",
+        "find"
       ],
       "phrases": [
         "lcm hcf kaise find kare",
@@ -1214,7 +1402,16 @@
         "triangle",
         "length",
         "breadth",
-        "measure"
+        "measure",
+        "kshetrafal",
+        "parimaap",
+        "aayat",
+        "varg",
+        "trikon",
+        "kinara",
+        "bhuja",
+        "lambai",
+        "chaudai"
       ],
       "phrases": [
         "area perimeter formula",
@@ -1285,11 +1482,22 @@
         "hypotenuse",
         "right triangle",
         "square",
-        "a2+b2"
+        "a2+b2",
+        "90 degree",
+        "karn",
+        "trikon",
+        "samyakon",
+        "saman",
+        "kon",
+        "formula",
+        "right",
+        "angle"
       ],
       "phrases": [
         "pythagoras theorem formula",
-        "a2+b2=c2"
+        "a2+b2=c2",
+        "pythagoras formula",
+        "right angle mein"
       ]
     },
     "explain": [
@@ -1346,7 +1554,10 @@
         "समाधान",
         "वम",
         "पहलू",
-        "समान"
+        "समान",
+        "मान",
+        "समीकरण में",
+        "x का मान"
       ],
       "latin": [
         "linear equation",
@@ -1356,11 +1567,23 @@
         "LHS",
         "RHS",
         "balance",
-        "x"
+        "x",
+        "samikaran",
+        "ek char",
+        "sankalan",
+        "saman",
+        "ekal",
+        "man",
+        "find",
+        "value",
+        "number",
+        "samelan"
       ],
       "phrases": [
         "linear equation solve kaise",
-        "x find kare"
+        "x find kare",
+        "x ka man",
+        "x find"
       ]
     },
     "explain": [

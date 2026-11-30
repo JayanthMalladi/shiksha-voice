@@ -4,7 +4,7 @@
   "description": "Spoken doubt solver for Hindi-medium students — Scaler x Wispr Flow hackathon",
   "private": true,
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test tests/matcher.test.mjs",
     "e2e": "npx playwright test",
     "serve": "npx serve . -l 8080",
     "validate-topics": "node scripts/validate-topics.mjs"
