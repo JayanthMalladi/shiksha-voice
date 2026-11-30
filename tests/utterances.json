@@ -84,7 +84,7 @@
     "label": "electric-circuit"
   },
   {
-    "text": "बुल्भ जलाने के लिए क्या चाहिए",
+    "text": "बल्ब जलाने के लिए क्या चाहिए",
     "label": "electric-circuit"
   },
   {
@@ -132,7 +132,7 @@
     "label": "friction"
   },
   {
-    "text": "माइंड सैंडल क्यों फिसलती नहीं",
+    "text": "हम गीले फ़र्श पर क्यों फिसलते हैं",
     "label": "friction"
   },
   {
@@ -406,5 +406,45 @@
   {
     "text": "किताब का नाम बताओ",
     "label": "none"
+  },
+  {
+    "text": "आवाज़ कैसे बनती है",
+    "label": "sound"
+  },
+  {
+    "text": "khana kaise pachta hai",
+    "label": "digestion-human"
+  },
+  {
+    "text": "न्यूटन का नियम क्या है",
+    "label": "gravity"
+  },
+  {
+    "text": "fraction kya hota hai",
+    "label": "fractions"
+  },
+  {
+    "text": "chumbak kaise kaam karta hai",
+    "label": "magnet"
+  },
+  {
+    "text": "baarish kaise hoti hai",
+    "label": "water-cycle"
+  },
+  {
+    "text": "आईने में चेहरा उल्टा क्यों दिखता है",
+    "label": "light-reflection"
+  },
+  {
+    "text": "acid aur base mein kya fark hai",
+    "label": "acids-bases"
+  },
+  {
+    "text": "लस और मस कैसे निकालें",
+    "label": "lcm-hcf"
+  },
+  {
+    "text": "equation kaise solve karte hain",
+    "label": "linear-equations-one-variable"
   }
 ]
