@@ -705,6 +705,19 @@ function closeSettings() { settingsDrawer.classList.remove('open'); }
 function showTeacherView() { teacherPage.classList.remove('hidden'); renderTeacherView(); }
 function hideTeacherView() { teacherPage.classList.add('hidden'); }
 
+// Fully-Devanagari timestamp for the teacher view: "30 नव॰ 2026, 7:48 pm"
+// -> "३० नव॰ २०२६, ७:४८ शाम" (no Latin numerals, no am/pm).
+function devaTimestamp(iso) {
+  const d = new Date(iso);
+  const toDeva = (s) => String(s).replace(/\d/g, (n) => '०१२३४५६७८९'[n]);
+  const date = toDeva(d.toLocaleDateString('hi-IN-u-ca-gregory-nu-deva', { day: 'numeric', month: 'short', year: 'numeric' }));
+  const period = d.getHours() >= 12 ? 'शाम' : 'प्रातः';
+  // 12-hour Devanagari time ("७:५०") + Devanagari period word, dropping any Latin am/pm.
+  const hm = d.toLocaleTimeString('hi-IN-u-ca-gregory-nu-deva', { hour: 'numeric', minute: '2-digit', hour12: true })
+    .replace(/[ap]\.?m\.?/gi, '').trim();
+  return date + ', ' + hm + ' ' + period;
+}
+
 function renderTeacherView() {
   const counts = {};
   teacherLog.forEach((e) => { if (e.topicId) counts[e.topicId] = (counts[e.topicId] || 0) + 1; });
@@ -718,9 +731,8 @@ function renderTeacherView() {
 
   const un = teacherLog.filter((e) => !e.topicId);
   teacherList.innerHTML = un.map((e) => {
-    const d = new Date(e.timestamp);
     return '<li><div class="ts-main"><div class="ts-text">' + esc(e.text) + '</div><div class="ts-topic">सूची में नहीं मिला</div></div>' +
-      '<span class="ts-time">' + d.toLocaleString('hi-IN') + '</span></li>';
+      '<span class="ts-time">' + devaTimestamp(e.timestamp) + '</span></li>';
   }).join('');
 }
 
