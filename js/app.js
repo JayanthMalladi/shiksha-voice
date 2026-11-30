@@ -407,7 +407,7 @@ function showChips(resp, t) {
     ['उदाहरण दो', 'example', 'lightbulb'],
     ['फिर से बोलो', 'repeat', 'repeat'],
     ['और आसान करो', 'simpler', 'feather'],
-    ['धीरे बोलो', 'slow', 'gauge'],
+    ['धीरे बोलो', 'slow', 'turtle'],
     ['सवाल पूछो', 'quiz', 'help'],
     ['नया सवाल', 'new', 'plus'],
   ].forEach(([label, intent, ic]) => {
