@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17372b">
+  <meta name="description" content="हिंदी में बोलकर बराबर बाँटना सीखें और अपनी सोच समझाएँ।">
+  <title>बोलकर भाग का अभ्यास | शिक्षा वॉइस</title>
+  <link rel="stylesheet" href="css/division.css">
+  <script type="module" src="js/division.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="brand">शिक्षा वॉइस</span>
+      <a href="index.html">दूसरे विषय</a>
+    </div>
+  </header>
+  <main>
+    <section aria-labelledby="title">
+      <p class="subject">कक्षा 5 · गणित</p>
+      <h1 id="title">बराबर बाँटना</h1>
+      <p id="intro">सवाल सुनो। अपना जवाब और उसे निकालने का तरीका बोलो।</p>
+    </section>
+
+    <section class="lesson" aria-labelledby="question" hidden>
+      <div class="lesson-header">
+        <span id="step"></span>
+        <button id="replay" class="quiet" type="button">फिर से सुनो</button>
+      </div>
+      <h2 id="question"></h2>
+      <div id="hint" class="hint" hidden>
+        <p id="hint-text"></p>
+        <div id="groups" class="groups" role="img" aria-label="छह कटोरियाँ" hidden></div>
+      </div>
+      <blockquote id="heard" hidden></blockquote>
+      <p id="clarification" class="clarification" hidden></p>
+    </section>
+
+    <button id="record" class="record" type="button">
+      <span class="microphone" aria-hidden="true"></span>
+      <span id="record-label">अभ्यास शुरू करें</span>
+    </button>
+    <p id="status" class="status" role="status" aria-live="polite">माइक की अनुमति माँगी जा सकती है।</p>
+
+    <section id="summary" class="summary" aria-labelledby="summary-title" tabindex="-1" hidden>
+      <h2 id="summary-title">शिक्षक के लिए</h2>
+      <dl>
+        <dt>पहला जवाब</dt>
+        <dd id="first-answer"></dd>
+        <dt>दिया गया संकेत</dt>
+        <dd id="given-hint"></dd>
+        <dt>दूसरा सवाल</dt>
+        <dd id="outcome" class="outcome"></dd>
+        <dd id="last-answer"></dd>
+      </dl>
+      <button id="restart" class="quiet" type="button">फिर से अभ्यास करें</button>
+    </section>
+  </main>
+</body>
+</html>
