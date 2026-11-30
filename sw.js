@@ -1,4 +1,4 @@
-const CACHE = 'shiksha-voice-v1';
+const CACHE = 'shiksha-voice-v2';
 const SHELL = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const SHELL = [
   './js/matcher.js',
   './js/speech.js',
   './js/content.js',
+  './js/icons.js',
   './js/llm.js',
   './data/topics.json',
   './manifest.webmanifest',

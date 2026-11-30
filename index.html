@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>शिक्षा वॉइस — Shiksha Voice</title>
-  <meta name="description" content="Spoken doubt solver for Hindi-medium students. Tap the mic, ask your doubt, get a simple Hindi explanation.">
+  <title>शिक्षा वॉइस — बोलो, समझो</title>
+  <meta name="description" content="Hindi में बोलकर पूछो, समझो। हिंदी माध्यम के छात्रों के लिए बोलकर पूछने वाला सहायक।">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,70 +12,107 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div id="app">
 
-<header>
-  <h1>शिक्षा वॉइस · Shiksha Voice</h1>
-  <div class="header-actions">
-    <button class="icon-btn" id="teacher-link" aria-label="shikshak view">👩‍🏫</button>
-    <button class="icon-btn" id="settings-open" aria-label="settings">⚙️</button>
-  </div>
-</header>
-
-<div id="mic-banner" class="hidden" style="text-align:center;padding:0.5rem;margin:0.5rem 1rem;border-radius:0.5rem;background:#FFEBEE;color:#C0392B;font-size:0.85rem;"></div>
-
-<main>
-  <div id="hint-banner" class="hint-banner hidden">मोबाइल पर Chrome में सबसे अच्छा चलता है</div>
-
-  <section class="mic-section" aria-label="mic">
-    <div class="mic-container">
-      <div class="mic-ring" id="mic-ring"></div>
-      <button class="mic-btn" id="mic-btn" aria-label="bolo">🎤</button>
+  <!-- ── Header: logo mark + name + stars + overflow menu ── -->
+  <header id="top-header">
+    <div class="brand">
+      <span class="brand-mark" id="brand-mark"></span>
+      <span class="brand-name">शिक्षा वॉइस</span>
     </div>
-    <div class="mic-label" id="mic-label"><span class="status">अपना सवाल बोलो</span></div>
+    <div class="header-right">
+      <span id="star-badge" class="star-badge" title="तुम्हारे सितारे"></span>
+      <button class="icon-btn" id="overflow-open" aria-label="मेन्यू"></button>
+    </div>
+  </header>
+
+  <!-- overflow menu: teacher + settings -->
+  <div id="overflow-menu" class="overflow-menu" role="menu" aria-label="मेन्यू">
+    <button id="overflow-teacher" role="menuitem" class="overflow-item"></button>
+    <button id="overflow-settings" role="menuitem" class="overflow-item"></button>
+  </div>
+
+  <!-- ── Main scroll area ── -->
+  <main id="main">
+    <!-- mic-unsupported / permission banners -->
+    <div id="mic-banner" class="mic-banner hidden" role="alert"></div>
+    <div id="chrome-hint" class="chrome-hint hidden">इस ऐप को Chrome में सबसे अच्छा चलेगा</div>
+
+    <!-- Landing screen -->
+    <section id="landing" class="screen" aria-label="शुरुआत">
+      <p class="greeting">नमस्ते! पढ़ाई में कुछ समझ नहीं आया?<br>बोलकर पूछो।</p>
+      <div class="big-mic-wrap">
+        <div class="big-mic" id="big-mic" role="button" tabindex="0" aria-label="दबाओ और बोलो"></div>
+        <div class="big-mic-label">दबाओ और बोलो</div>
+      </div>
+      <p class="examples-title">ऐसे पूछ सकते हो:</p>
+      <div id="example-doubts" class="example-doubts"></div>
+      <p class="subject-title">या विषय चुनो:</p>
+      <div id="subject-tiles" class="subject-tiles"></div>
+      <div id="subject-list" class="subject-list hidden"></div>
+    </section>
+
+    <!-- Conversation screen -->
+    <section id="conversation" class="screen hidden" aria-label="बातचीत">
+      <div id="conv"></div>
+    </section>
+  </main>
+
+  <!-- ── Sticky bottom bar (thumb zone) ── -->
+  <div id="bottom-bar">
+    <button class="bar-btn" id="bar-keyboard" aria-label="लिखकर पूछो"></button>
+    <button class="bar-btn bar-mic" id="mic-btn" aria-label="दबाओ और बोलो"></button>
+    <button class="bar-btn" id="bar-topics" aria-label="टॉपिक सूची"></button>
+  </div>
+
+  <!-- inline text input (keyboard toggle) -->
+  <div id="text-box" class="text-box hidden" role="search">
+    <div class="input-row">
+      <input type="text" id="text-input" placeholder="अपना सवाल यहाँ लिखो…" aria-label="सवाल लिखो" autocomplete="off">
+      <button id="text-submit" aria-label="भेजो"></button>
+    </div>
+  </div>
+
+  <!-- ── Settings drawer ── -->
+  <aside class="settings-drawer" id="settings-drawer" role="dialog" aria-label="सेटिंग्स">
+    <button class="drawer-close" id="settings-close" aria-label="बंद करो"></button>
+    <h2 id="settings-title"></h2>
+    <label class="switch-row">
+      <span>माइक अपने-आप तैयार हो</span>
+      <span class="switch" id="switch-micauto"><input type="checkbox" id="mic-auto" checked><span class="track"></span></span>
+    </label>
+    <label for="api-key-input">Anthropic API Key (वैकल्पिक)</label>
+    <input type="password" id="api-key-input" placeholder="बिना key के भी पूरा काम करता है" autocomplete="off">
+    <p class="fine-print">यह key केवल इस ब्राउज़र में localStorage में सेव होती है। कभी सर्वर पर नहीं भेजी जाती।</p>
+  </aside>
+
+  <!-- ── Teacher page (?teacher) ── -->
+  <section id="teacher-page" class="hidden" aria-label="शिक्षक पृष्ठ">
+    <div class="teacher-inner">
+      <h2>कक्षा के सवाल</h2>
+      <p class="teacher-sub">इस डिवाइस पर पूछे गए सवाल</p>
+      <h3 class="section-h">सबसे ज़्यादा पूछे गए टॉपिक</h3>
+      <div id="teacher-bars" class="teacher-bars"></div>
+      <h3 class="section-h">जो सवाल मेरी सूची में नहीं हैं</h3>
+      <ul id="teacher-list" class="teacher-list"></ul>
+      <div class="teacher-actions">
+        <button id="teacher-wa" class="btn-wa"></button>
+        <button id="teacher-clear" class="btn-clear"></button>
+      </div>
+      <button id="teacher-back" class="teacher-back"></button>
+    </div>
   </section>
 
-  <div class="transcript-line" id="transcript" aria-live="polite"></div>
+  <button class="demo-btn hidden" id="demo-btn">डेमो चलाओ</button>
 
-  <div class="topic-card hidden" id="topic-card" role="region" aria-label="topic"></div>
-
-  <div class="feedback hidden" id="feedback" role="status" aria-live="assertive"></div>
-
-  <div class="chips-row hidden" id="chips-row" role="group" aria-label="follow-up options"></div>
-
-  <details class="text-fallback" id="text-fallback">
-    <summary>लिखकर पूछो</summary>
-    <div class="input-row">
-      <input type="text" id="text-input" placeholder="अपना सवाल यहाँ लिखो..." aria-label="text input">
-      <button id="text-submit">भेजें</button>
-    </div>
-  </details>
-
-  <details class="topic-grid-section" id="topic-grid-section">
-    <summary>टॉपिक चुनो (20 topics)</summary>
-    <div class="topic-grid" id="topic-grid" role="list"></div>
-  </details>
-</main>
-
-<button class="demo-btn hidden" id="demo-btn" aria-label="demo">▶ Demo</button>
-
-<aside class="settings-drawer" id="settings-drawer" role="dialog" aria-label="settings">
-  <button class="settings-close" id="settings-close" aria-label="close">✕</button>
-  <h2>⚙️ सेटिंग्स</h2>
-  <label for="api-key-input">Anthropic API Key (वैकल्पिक)</label>
-  <input type="password" id="api-key-input" placeholder="paste your key here" autocomplete="off">
-  <p>यह key केवल इस ब्राउज़र में localStorage में सेव होती है। कभी सर्वर पर नहीं भेजी जाती। बिना key के भी ऐप पूरी तरह काम करता है।</p>
-  <a href="?teacher" style="color:var(--saffron);font-size:0.9rem;">👩‍🏫 शिक्षक व्यू देखो</a>
-  <br><br>
-  <a href="./" style="color:var(--muted);font-size:0.85rem;">← वापस ऐप</a>
-</aside>
-
-<script type="module" src="js/app.js"></script>
-<script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function (e) { console.warn("SW:", e); });
-    });
-  }
-</script>
+  <script type="module" src="js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function (e) { console.warn("SW:", e); });
+      });
+    }
+  </script>
+</div>
 </body>
 </html>
